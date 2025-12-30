@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Chat UI</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Inter",sans-serif;
+}
+
+body{
+  background:#ffffff;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.wrapper{
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 35px 70px rgba(37,54,189,.25);
+}
+
+/* NAVBAR */
+.navbar{
+  width:900px;
+  padding:18px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#fff;
+  border-bottom:1px solid #e0e0e0;
+}
+.navbar .logo{
+  font-size:20px;
+  font-weight:800;
+}
+.navbar a{
+  margin-left:18px;
+  text-decoration:none;
+  color:#000;
+  font-weight:600;
+}
+
+/* APP */
+.app{
+  width:900px;
+  height:600px;
+  display:flex;
+  background:#fff;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:300px;
+  border-right:1px solid #e0e0e0;
+}
+.sidebar-header{
+  padding:22px;
+  font-size:18px;
+  font-weight:800;
+  border-bottom:1px solid #e0e0e0;
+}
+.chat-item input{display:none}
+.chat-item label{
+  display:flex;
+  gap:14px;
+  padding:16px 22px;
+  margin:6px 10px;
+  border-radius:16px;
+  cursor:pointer;
+}
+.chat-item input:checked + label{
+  background:#eef2ff;
+}
+
+.avatar{
+  width:46px;
+  height:46px;
+  border-radius:16px;
+  background:#4f5efc;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+}
+
+/* CHAT AREA */
+.chat-area{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.chat-header{
+  padding:20px;
+  display:flex;
+  gap:14px;
+  align-items:center;
+  border-bottom:1px solid #e0e0e0;
+}
+.chat-body{
+  flex:1;
+  padding:24px;
+  overflow-y:auto;
+}
+.message{
+  max-width:68%;
+  padding:14px 18px;
+  border-radius:18px;
+  margin-bottom:16px;
+  background:#fff;
+  border:1px solid #e0e0e0;
+}
+.sent{
+  margin-left:auto;
+  background:#f5f6ff;
+}
+.message span{
+  display:block;
+  font-size:11px;
+  color:#777;
+  margin-top:6px;
+  text-align:right;
+}
+
+/* FOOTER */
+.chat-footer{
+  padding:18px;
+  display:flex;
+  gap:12px;
+  border-top:1px solid #e0e0e0;
+}
+.chat-footer input{
+  flex:1;
+  padding:14px 18px;
+  border-radius:18px;
+  border:1px solid #e0e0e0;
+}
+.chat-footer button{
+  width:50px;
+  height:50px;
+  border-radius:18px;
+  border:none;
+  background:#4f5efc;
+  color:#fff;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <div class="navbar">
+    <div class="logo">Chat UI</div>
+    <div>
+      <a href="#">Dashboard</a>
+      <a href="#">Messages</a>
+      <a href="#">Settings</a>
+    </div>
+  </div>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-header">Chats</div>
+
+      <div class="chat-item">
+        <input type="radio" name="chat" id="chat1" checked>
+        <label for="chat1">
+          <div class="avatar">N</div>
+          <div>
+            <strong>Nivasan</strong><br>
+            <small>Online</small>
+          </div>
+        </label>
+      </div>
+
+      <div class="chat-item">
+        <input type="radio" name="chat" id="chat2">
+        <label for="chat2">
+          <div class="avatar">Y</div>
+          <div>
+            <strong>Yuvanraj</strong><br>
+            <small>Offline</small>
+          </div>
+        </label>
+      </div>
+
+      <div class="chat-item">
+        <input type="radio" name="chat" id="chat3">
+        <label for="chat3">
+          <div class="avatar">E</div>
+          <div>
+            <strong>Elamparuthi</strong><br>
+            <small>Offline</small>
+          </div>
+        </label>
+      </div>
+
+    </div>
+
+    <!-- CHAT AREA -->
+    <div class="chat-area">
+
+      <div class="chat-header">
+        <div class="avatar" id="header-avatar">N</div>
+        <div>
+          <strong id="chat-name">Nivasan</strong><br>
+          <small id="chat-status">Online</small>
+        </div>
+      </div>
+
+      <div class="chat-body" id="chat-body"></div>
+
+      <div class="chat-footer">
+        <input type="text" id="chat-input" placeholder="Type a message...">
+        <button id="send-btn">➤</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const contacts={
+  chat1:{
+    name:"Nivasan",
+    status:"Online",
+    initial:"N",
+    messages:[
+      {type:"received",text:"Hey! How are you?",time:"10:30"},
+      {type:"sent",text:"I am good 😄",time:"10:31"}
+    ]
+  },
+  chat2:{
+    name:"Yuvanraj",
+    status:"Offline",
+    initial:"Y",
+    messages:[
+      {type:"received",text:"Are we meeting tomorrow?",time:"09:15"}
+    ]
+  },
+  chat3:{
+    name:"Elamparuthi",
+    status:"Offline",
+    initial:"E",
+    messages:[
+      {type:"received",text:"Thanks bro 👍",time:"11:00"},
+      {type:"sent",text:"Anytime 😄",time:"11:01"}
+    ]
+  }
+};
+
+let currentChat="chat1";
+const chatBody=document.getElementById("chat-body");
+const chatName=document.getElementById("chat-name");
+const chatStatus=document.getElementById("chat-status");
+const headerAvatar=document.getElementById("header-avatar");
+const input=document.getElementById("chat-input");
+
+function renderChat(id){
+  currentChat=id;
+  const c=contacts[id];
+  chatName.textContent=c.name;
+  chatStatus.textContent=c.status;
+  headerAvatar.textContent=c.initial;
+  chatBody.innerHTML="";
+  c.messages.forEach(m=>{
+    const div=document.createElement("div");
+    div.className=`message ${m.type}`;
+    div.innerHTML=`${m.text}<span>${m.time}</span>`;
+    chatBody.appendChild(div);
+  });
+}
+
+renderChat("chat1");
+
+document.querySelectorAll(".chat-item input").forEach(r=>{
+  r.addEventListener("change",()=>renderChat(r.id));
+});
+
+document.getElementById("send-btn").onclick=()=>{
+  if(!input.value.trim()) return;
+  const time=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  contacts[currentChat].messages.push({
+    type:"sent",
+    text:input.value,
+    time
+  });
+  renderChat(currentChat);
+  input.value="";
+};
+</script>
+
+</body>
+</html>
